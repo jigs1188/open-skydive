@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Open Skydive</string>
+    <string name="accessibility_service_label">Open Skydive Control</string>
+    <string name="accessibility_service_description">Draws on-screen annotations and performs user-approved taps, swipes, and text input requested through Open Skydive.</string>
+</resources>
