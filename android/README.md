@@ -10,6 +10,7 @@ Prebuilt universal `arm64-v8a` APK (`minSdk 26` / Android 8.0+, tested on Samsun
 
 - **GitHub Release:** [android-v0.6.5](https://github.com/jigs1188/open-skydive/releases/tag/android-v0.6.5)
 - **Direct APK download:** [open-skydive-android.apk](https://github.com/jigs1188/open-skydive/releases/download/android-v0.6.5/open-skydive-android.apk)
+- **Live Galaxy F23 Demo Video (30s):** [open-skydive-android-demo.mp4](https://github.com/jigs1188/open-skydive/releases/download/android-v0.6.5/open-skydive-android-demo.mp4)
 
 Install over USB debugging with ADB:
 

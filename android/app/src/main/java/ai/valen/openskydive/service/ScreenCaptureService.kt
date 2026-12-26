@@ -63,7 +63,14 @@ class ScreenCaptureService : Service() {
         } else {
             startForeground(NOTIFICATION_ID, buildNotification())
         }
-        setupProjection(resultCode, data)
+        try {
+            setupProjection(resultCode, data)
+        } catch (t: Throwable) {
+            android.util.Log.w("OpenSkydiveCapture", "Screen capture unavailable: ${t.message}", t)
+            teardownProjection()
+            _ready.value = false
+            stopSelf()
+        }
         return START_NOT_STICKY
     }
 
@@ -71,13 +78,14 @@ class ScreenCaptureService : Service() {
         teardownProjection()
         val mgr = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         val proj = mgr.getMediaProjection(resultCode, data) ?: return
+        val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
         proj.registerCallback(object : MediaProjection.Callback() {
             override fun onStop() {
                 teardownProjection()
                 _ready.value = false
                 stopSelf()
             }
-        }, null)
+        }, mainHandler)
         projection = proj
 
         val wm = getSystemService(WINDOW_SERVICE) as WindowManager

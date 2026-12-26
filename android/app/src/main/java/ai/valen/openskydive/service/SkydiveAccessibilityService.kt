@@ -39,6 +39,7 @@ class SkydiveAccessibilityService : AccessibilityService() {
         super.onServiceConnected()
         instance = this
         _connected.value = true
+        Log.i(TAG, "Accessibility connected (instance=$instance, connected=${_connected.value})")
         attachAnnotationOverlay()
     }
 
@@ -53,8 +54,10 @@ class SkydiveAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         detachAnnotationOverlay()
         screenshotExecutor.shutdownNow()
-        _connected.value = false
-        instance = null
+        if (instance === this) {
+            _connected.value = false
+            instance = null
+        }
         super.onDestroy()
     }
 
@@ -118,6 +121,8 @@ class SkydiveAccessibilityService : AccessibilityService() {
 
     suspend fun takeLiveScreenshotBase64(): Triple<String, Int, Int>? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        takeScreenshotApi30()?.let { return it }
+        kotlinx.coroutines.delay(650)
         return takeScreenshotApi30()
     }
 
@@ -426,5 +431,9 @@ class SkydiveAccessibilityService : AccessibilityService() {
 
         private val _connected = MutableStateFlow(false)
         val connected: StateFlow<Boolean> = _connected
+
+        fun syncConnectionState() {
+            _connected.value = instance != null
+        }
     }
 }

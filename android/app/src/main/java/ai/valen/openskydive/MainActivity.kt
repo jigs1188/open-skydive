@@ -73,7 +73,8 @@ class MainActivity : ComponentActivity() {
         refreshPermissions()
 
         setContent {
-            val a11yReady by SkydiveAccessibilityService.connected.collectAsState()
+            val a11yConnected by SkydiveAccessibilityService.connected.collectAsState()
+            val a11yReady = a11yConnected || SkydiveAccessibilityService.instance != null
             val projectionReady by ScreenCaptureService.ready.collectAsState()
             val captureReady = projectionReady || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && a11yReady)
             val hudRunning by OverlayControllerService.running.collectAsState()
@@ -182,6 +183,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun refreshPermissions() {
+        SkydiveAccessibilityService.syncConnectionState()
         overlayGranted = Settings.canDrawOverlays(this)
         micGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) ==
             PackageManager.PERMISSION_GRANTED
